@@ -11,12 +11,14 @@ button { font-size: 14px; padding: 4px 12px; margin-right: 6px; cursor: pointer;
 <button id="go">Open all on TradingView</button><button id="cp">Copy</button> <span id="msg"></span>
 <script>
 // ?open=AAA,BBB opens each on TradingView (daily), a tab each; ?copy=AAA,BBB copies "AAA, BBB". Yahoo symbols:
-// BRK-B -> BRK.B, ^VIX -> VIX (as stdist.core.tradingview_url).
+// BRK-B -> BRK.B, ^VIX -> VIX (as stdist.core.tradingview_url). &chart=ID is the saved layout to open (the emails put it in
+// from AutoTasks common/settings.py); without it, as in emails before 2026-12-25, TradingView opens the last used layout.
 const q = new URLSearchParams(location.search), mode = q.has("open") ? "open" : "copy";
 const picks = [...new Set((q.get(mode) || "").split(",").map(t => t.trim().toUpperCase())
                  .filter(t => /^\^?[A-Z0-9.\-]{1,12}$/.test(t)))];
 const csv = picks.join(", "), msg = document.getElementById("msg");
-const url = t => "https://www.tradingview.com/chart/YyZQn0s7/?symbol=" + encodeURIComponent(t.replace(/^\^/, "").replace(/-/g, "."));
+const layout = /^[A-Za-z0-9]{1,16}$/.test(q.get("chart") || "") ? q.get("chart") + "/" : "";
+const url = t => "https://www.tradingview.com/chart/" + layout + "?symbol=" + encodeURIComponent(t.replace(/^\^/, "").replace(/-/g, "."));
 document.getElementById("list").textContent = csv || "No tickers in the link.";
 document.getElementById("go").textContent = "Open all " + picks.length + " on TradingView";
 function go() {
