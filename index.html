@@ -16,7 +16,7 @@ const q = new URLSearchParams(location.search), mode = q.has("open") ? "open" : 
 const picks = [...new Set((q.get(mode) || "").split(",").map(t => t.trim().toUpperCase())
                  .filter(t => /^\^?[A-Z0-9.\-]{1,12}$/.test(t)))];
 const csv = picks.join(", "), msg = document.getElementById("msg");
-const url = t => "https://www.tradingview.com/chart/BJVm7iCV/?symbol=" + encodeURIComponent(t.replace(/^\^/, "").replace(/-/g, "."));
+const url = t => "https://www.tradingview.com/chart/YyZQn0s7/?symbol=" + encodeURIComponent(t.replace(/^\^/, "").replace(/-/g, "."));
 document.getElementById("list").textContent = csv || "No tickers in the link.";
 document.getElementById("go").textContent = "Open all " + picks.length + " on TradingView";
 function go() {
